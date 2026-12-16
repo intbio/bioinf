@@ -20,7 +20,6 @@
 * { box-sizing: border-box }
 body, h1, h2, h3, p, dl, dd, ol { margin: 0 }
 a { text-decoration: none; color: inherit }
-button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none }
 svg {
   width: 1.1em;
   height: 1.1em;
@@ -106,7 +105,7 @@ h1 {
   letter-spacing: -.054em;
   margin: 15px 0 12px;
 }
-.audience { max-width: 510px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: #3d536d; letter-spacing: -.015em }
+.audience { max-width: 23.6em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: #3d536d; letter-spacing: -.015em }
 .schedule {
   display: flex;
   gap: clamp(20px, 3vw, 48px);
@@ -125,27 +124,14 @@ dd { margin-top: 2px }
   font-size: 14px;
   max-width: 580px;
 }
-.lecturer img { border-radius: 50%; object-fit: cover; object-position: center top }
+.lecturer img { flex: none; border-radius: 50%; object-fit: cover; object-position: center top }
 .name { font-size: 20px; margin: 1px 0 3px }
 
 /* Программа */
 #lectures { background: var(--pale); border-top: 1px solid #e4ecf5; padding-block: 40px 64px }
 .section-head { margin-bottom: 24px }
 .section-head h2 { font-weight: 680; font-size: 38px; line-height: 1.2; letter-spacing: -.04em }
-.semesters { padding: 4px; background: #e6edf6; border-radius: 11px }
-.semesters button {
-  padding: 10px 20px;
-  font-size: 15px;
-  font-weight: 580;
-  line-height: 1.35;
-  color: #455d79;
-  border-radius: 8px;
-}
-.semesters button:hover { color: var(--accent) }
-.semesters button[aria-selected="true"] { background: var(--accent); color: white }
-.term h3 { margin: 24px 0 12px }
-.term[role="tabpanel"] h3 { display: none }
-.note { color: var(--secondary); margin: 0 0 20px }
+.dates { color: var(--secondary); font-size: 16px }
 ol {
   padding: 0;
   list-style: none;
@@ -178,15 +164,14 @@ a.lecture:hover .subject { color: var(--accent) }
   font-variant-numeric: tabular-nums;
 }
 .subject { font-size: 18px; font-weight: 560; letter-spacing: -.015em }
-li.lecture .subject { grid-column: 2/-1 }
-time, .draft { font-size: 15px; color: var(--secondary) }
+time { font-size: 15px; color: var(--secondary) }
 .slides, footer a { font-size: 15px; gap: 9px; color: var(--accent); font-weight: 580; justify-self: end }
 footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px; color: var(--secondary) }
 
 @media (max-width: 1100px) {
   .wrap { width: 91% }
   .details { width: 56% }
-  .cover { width: 44%; object-fit: contain; object-position: right; height: auto; aspect-ratio: 1.74; width: 78%; top: 50%; transform: translateY(-50%); mask-image: linear-gradient(90deg, transparent 39%, black 44%) }
+  .cover { object-fit: contain; height: auto; aspect-ratio: 1.74; width: 78%; top: 50%; transform: translateY(-50%); mask-image: linear-gradient(90deg, transparent 39%, black 44%) }
   .schedule { gap: 22px }
   .schedule div { padding-left: 29px }
   .schedule svg { width: 21px; height: 21px }
@@ -236,7 +221,6 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px
   #lectures { padding: 28px 0 36px }
   .section-head { margin-bottom: 18px }
   .section-head h2 { font-size: 30px }
-  .semesters button { font-size: 14px; padding: 10px 13px }
   .lecture {
     grid-template-columns: 36px 1fr auto;
     gap: 8px 14px;
@@ -244,7 +228,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px
   }
   .subject { grid-column: 2/-1; line-height: 1.36 }
   .number { grid-row: 1/3; align-self: start; height: 36px; font-size: 14px }
-  time, .draft { grid-column: 2 }
+  time { grid-column: 2 }
   .slides { gap: 5px }
   footer .wrap { gap: 20px }
   footer a { flex-shrink: 0 }
@@ -256,7 +240,19 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px
   .university small { font-size: 11px }
   .distant { font-size: 13px; padding: 8px 10px; gap: 5px }
   .hero { padding-block: 28px 22px }
-  .cover { top: 172px; width: 53%; aspect-ratio: 1; right: -2%; mask-image: linear-gradient(90deg, transparent, black 10%) }
+  .hero { display: grid; grid-template-columns: 49% 51% }
+  .details { display: contents }
+  .year, h1, .audience, .lecturer { grid-column: 1/-1 }
+  .schedule { grid-column: 1; grid-row: 4 }
+  .cover {
+    position: static;
+    width: 104%;
+    grid-column: 2;
+    grid-row: 4;
+    aspect-ratio: 1;
+    align-self: center;
+    mask-image: linear-gradient(90deg, transparent, black 10%);
+  }
   .audience { width: 100%; font-size: 16px; max-width: 400px }
   h1 { font-size: 10.05vw; margin-block: 12px 9px }
   .schedule { flex-direction: column; gap: 14px; margin-block: 23px; min-height: 48vw; justify-content: center }
@@ -266,13 +262,13 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px
   .lecturer { font-size: 12px }
   .lecturer img { width: 56px; height: 56px }
   .name { font-size: 16px; line-height: 1.25; margin-block: 3px }
-  .section-head { flex-wrap: wrap; gap: 15px }
+  .section-head { flex-wrap: wrap; gap: 8px }
+  .dates { font-size: 13px }
   .section-head h2 { font-size: 28px }
-  .semesters button { font-size: 13px; padding-inline: 10px }
   .lecture { gap: 8px 10px; padding: 15px 13px; grid-template-columns: 32px 1fr auto }
   .number { height: 32px; border-radius: 7px }
   .subject { font-size: 15px }
-  .slides, time, .draft { font-size: 13px }
+  .slides, time { font-size: 13px }
   footer { font-size: 12px }
 }
 @media (max-width: 375px) {
@@ -280,8 +276,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px
   .university { font-size: 12px }
   .university small { font-size: 10px }
   .distant { font-size: 12px; padding: 8px 6px }
-  .cover { top: 180px; width: 51% }
-  .semesters button { font-size: 12px; padding-inline: 8px }
+  .cover { width: 100% }
 }
-
-.lecture > .draft:last-child { justify-self: end }
+@media (max-width: 350px) {
+  .distant { white-space: nowrap; font-size: 11px }
+  .distant svg { display: none }
+  .university { font-size: 11px }
+  .university small { font-size: 9px }
+  .dates { font-size: 12px }
+  .schedule div { padding-left: 25px }
+  dt { font-size: 12px }
+}

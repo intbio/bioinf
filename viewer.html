@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1a2d">
+  <title>Презентация — Биоинформатика, МГУ</title>
+  <link rel="icon" href="assets/msu.png">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="back" href="./#lectures" aria-label="Вернуться к лекциям">
+      <svg viewBox="0 0 24 24"><path d="M21 12H3l7-7m-7 7 7 7"/></svg><span>Лекции</span>
+    </a>
+    <h1>Биоинформатика</h1>
+    <button id="overview" disabled aria-label="Обзор и поиск по слайдам" title="Обзор и поиск по слайдам (G)">
+      <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+      <span>Все слайды</span>
+    </button>
+    <button id="fullscreen" title="На весь экран (F)" aria-label="На весь экран">
+      <svg viewBox="0 0 24 24">
+        <path class="enter" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+        <path class="exit" d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <div id="stage">
+      <div id="slide"></div>
+    </div>
+    <p id="notice" role="status">Загрузка презентации…</p>
+    <noscript>Для просмотра лекции включите JavaScript.</noscript>
+  </main>
+  <footer hidden>
+    <div class="controls" id="media" hidden>
+      <button id="play" aria-label="Воспроизвести">
+        <svg viewBox="0 0 24 24">
+          <path class="play" d="M6 4v16l13-8z" fill="currentColor"/>
+          <path class="pause" d="M8 4v16m8-16v16" stroke-width="4"/>
+        </svg>
+      </button>
+      <span id="kind">Видео</span>
+      <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Время воспроизведения">
+      <span id="time"></span>
+      <button id="captions" hidden aria-label="Русские субтитры" title="Субтитры" aria-pressed="false">CC</button>
+      <button id="sound" hidden aria-label="Звук" title="Звук">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3z"/>
+          <path class="loud" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+          <path class="quiet" d="m16 9 6 6m-6 0 6-6"/>
+        </svg>
+      </button>
+    </div>
+    <div class="controls" id="navigation">
+      <button id="previous" aria-label="Предыдущий слайд" title="Назад (←)">
+        <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <span id="counter" aria-live="polite"></span>
+      <input type="range" id="position" min="1" value="1" step="1" aria-label="Номер слайда">
+      <button id="next" aria-label="Следующий слайд" title="Дальше (→)">
+        <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </footer>
+  <dialog aria-labelledby="title">
+    <div class="tools">
+      <h2 id="title">Все слайды</h2>
+      <input type="search" placeholder="Поиск по лекции" aria-label="Поиск по лекции" autofocus>
+      <label><input id="only-media" type="checkbox"> С видео и анимацией</label>
+      <button id="close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div id="grid"></div>
+    <p id="empty" hidden>Подходящих слайдов нет.</p>
+  </dialog>
+</body>
+</html>

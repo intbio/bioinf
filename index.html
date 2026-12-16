@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/msu.png">
   <link rel="preload" href="assets/onest.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="course.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="course.js?v=2" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -77,7 +77,7 @@
           <div>
             <h2>Лектор</h2>
             <p class="name">Алексей Константинович Шайтан</p>
-            <p>Профессор кафедры биоинженерии, д.ф.-м.н., член-корреспондент РАН</p>
+            <p>Профессор кафедры биоинженерии, д.ф.‑м.н., член‑корреспондент&nbsp;РАН</p>
           </div>
         </div>
       </div>
@@ -87,168 +87,90 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="lectures-title">Лекции</h2>
-          <div class="semesters" aria-label="Семестр" hidden>
-            <button type="button" id="autumn-tab" aria-controls="autumn">Осень 2026</button>
-            <button type="button" id="spring-tab" aria-controls="spring">Весна 2027</button>
-          </div>
+          <p class="dates">6 октября — 15 декабря 2026</p>
         </div>
-
-        <section id="autumn" class="term" aria-labelledby="autumn-title">
-          <h3 id="autumn-title">Осень 2026</h3>
-          <ol start="0" role="list">
-            <li>
-              <div class="lecture">
-                <span class="number">00</span>
-                <span class="subject">О курсе и правилах зачёта</span>
-                <time datetime="2026-10-06">6 октября</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">01</span>
-                <span class="subject">История и задачи биоинформатики. Информация и её обработка</span>
-                <time datetime="2026-10-06">6 октября</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">02</span>
-                <span class="subject">Биологические данные, форматы и базы данных</span>
-                <time datetime="2026-10-13">13 октября</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">03</span>
-                <span class="subject">Последовательности, сходство, гомология, выравнивания</span>
-                <time datetime="2026-10-20">20 октября</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">04</span>
-                <span class="subject">Поиск последовательностей в базах данных, скрытые марковские модели, семейства белков</span>
-                <time datetime="2026-10-27">27 октября</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">05</span>
-                <span class="subject">Структурная биоинформатика</span>
-                <time datetime="2026-11-03">3 ноября</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">06</span>
-                <span class="subject">Молекулярная эволюция и филогенетика. Часть 1</span>
-                <time datetime="2026-11-10">10 ноября</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">07</span>
-                <span class="subject">Молекулярная эволюция и филогенетика. Часть 2</span>
-                <time datetime="2026-11-17">17 ноября</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">08</span>
-                <span class="subject">Хемоинформатика</span>
-                <time datetime="2026-12-01">1 декабря</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">09</span>
-                <span class="subject">Молекулярное моделирование в биологии на основе физических моделей</span>
-                <time datetime="2026-12-08">8 декабря</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li>
-              <div class="lecture">
-                <span class="number">10</span>
-                <span class="subject">Предсказание структур биологических молекул</span>
-                <time datetime="2026-12-15">15 декабря</time>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <section id="spring" class="term" aria-labelledby="spring-title">
-          <h3 id="spring-title">Весна 2027</h3>
-          <p class="note">Предварительная программа. Даты занятий и презентации появятся по мере подготовки лекций.</p>
-          <ol start="11" role="list">
-            <li>
-              <div class="lecture">
-                <span class="number">11</span>
-                <span class="subject">Дизайн биологических молекул</span>
-                <span class="draft">Черновик</span>
-                <span class="draft">Готовится</span>
-              </div>
-            </li>
-            <li class="lecture">
-              <span class="number">12</span>
-              <span class="subject">Системные подходы в биологии</span>
-            </li>
-            <li class="lecture">
-              <span class="number">13</span>
-              <span class="subject">Методы секвенирования и анализа ДНК</span>
-            </li>
-            <li class="lecture">
-              <span class="number">14</span>
-              <span class="subject">Базовые методы обработки и анализа данных NGS</span>
-            </li>
-            <li class="lecture">
-              <span class="number">15</span>
-              <span class="subject">Функциональная геномика, эпигеномика и трёхмерная организация генома</span>
-            </li>
-            <li class="lecture">
-              <span class="number">16</span>
-              <span class="subject">Геномика</span>
-            </li>
-            <li class="lecture">
-              <span class="number">17</span>
-              <span class="subject">Транскриптомика и анализ дифференциальной экспрессии</span>
-            </li>
-            <li class="lecture">
-              <span class="number">18</span>
-              <span class="subject">Анализ данных отдельных клеток и пространственная мультиомика</span>
-            </li>
-            <li class="lecture">
-              <span class="number">19</span>
-              <span class="subject">Протеомика, метаболомика и анализ данных масс-спектрометрии</span>
-            </li>
-            <li class="lecture">
-              <span class="number">20</span>
-              <span class="subject">Интеграция мультиомных данных. Поиск молекулярных мишеней и биомаркеров</span>
-            </li>
-            <li class="lecture">
-              <span class="number">21</span>
-              <span class="subject">Компьютерный поиск и разработка лекарственных соединений</span>
-            </li>
-            <li class="lecture">
-              <span class="number">22</span>
-              <span class="subject">Статистическая обработка и визуализация данных. Языки программирования и веб-ресурсы</span>
-            </li>
-            <li class="lecture">
-              <span class="number">23</span>
-              <span class="subject">Машинное обучение и искусственный интеллект в биоинформатике. От предсказания структур белков к виртуальной клетке</span>
-            </li>
-          </ol>
-        </section>
+        <ol role="list">
+          <li>
+            <a class="lecture" href="viewer.html?lecture=1">
+              <span class="number">01</span>
+              <span class="subject">История и задачи биоинформатики. Информация и её обработка</span>
+              <time datetime="2026-10-06">6 октября</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="lecture" href="viewer.html?lecture=2">
+              <span class="number">02</span>
+              <span class="subject">Биологические данные, форматы и базы данных</span>
+              <time datetime="2026-10-13">13 октября</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="lecture" href="viewer.html?lecture=3">
+              <span class="number">03</span>
+              <span class="subject">Последовательности, сходство, гомология, выравнивания</span>
+              <time datetime="2026-10-20">20 октября</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="lecture" href="viewer.html?lecture=4">
+              <span class="number">04</span>
+              <span class="subject">Поиск последовательностей в базах данных, скрытые марковские модели, семейства белков</span>
+              <time datetime="2026-10-27">27 октября</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="lecture" href="viewer.html?lecture=5">
+              <span class="number">05</span>
+              <span class="subject">Структурная биоинформатика</span>
+              <time datetime="2026-11-03">3 ноября</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="lecture" href="viewer.html?lecture=6">
+              <span class="number">06</span>
+              <span class="subject">Молекулярная эволюция и филогенетика. Часть 1</span>
+              <time datetime="2026-11-10">10 ноября</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="lecture" href="viewer.html?lecture=7">
+              <span class="number">07</span>
+              <span class="subject">Молекулярная эволюция и филогенетика. Часть 2</span>
+              <time datetime="2026-11-17">17 ноября</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="lecture" href="viewer.html?lecture=8">
+              <span class="number">08</span>
+              <span class="subject">Хемоинформатика</span>
+              <time datetime="2026-12-01">1 декабря</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="lecture" href="viewer.html?lecture=9">
+              <span class="number">09</span>
+              <span class="subject">Молекулярное моделирование в биологии на основе физических моделей</span>
+              <time datetime="2026-12-08">8 декабря</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="lecture" href="viewer.html?lecture=10">
+              <span class="number">10</span>
+              <span class="subject">Предсказание структур биологических молекул</span>
+              <time datetime="2026-12-15">15 декабря</time>
+              <span class="slides">Презентация <svg aria-hidden="true"><use href="#next"/></svg></span>
+            </a>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
